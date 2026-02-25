@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+    <nav>
+        <div class="logo">
+            <p><img src="./Nexiva Logo.png" alt=""></p>
+        </div>
+        <div class="navlist">
+            <ul>
+                <li><a href="#">Shop</a></li>
+                <li><a href="#">Blog</a></li>
+                <li id="features"><a href="#" id="textFeatures">Features</a></li>
+                <li><a href="#">About</a></li>
+                <li id="cart"><a href="#" id="textCart">
+                        <p class="count">0</p><i class="fa-solid fa-cart-arrow-down"></i>
+                    </a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="productDetails">
+        <div class="ProductDetailsContainer">
+            <div class="mainImg">
+                <img class="main" src="" alt="">
+            </div>
+            <div class="small-pro-img">
+                <div class="small-img">
+                    <img class="smImg" src="" alt="">
+                </div>
+                <div class="small-img">
+                    <img class="smImg" src="" alt="">
+                </div>
+                <div class="small-img">
+                    <img class="smImg" src="" alt="">
+                </div>
+            </div>
+        </div>
+        <div class="Details">
+            <h3>Shop / T-shirts</h3>
+            <div class="DetailsSmallContainer">
+                <h2 class="title">collar cotton blend zip neck T-shirt
+                    <hr>
+                </h2>
+                <select name="Select Size" id="size">
+                    <option>Select Size</option>
+                    <option>M</option>
+                    <option>L</option>
+                    <option>XL</option>
+                    <option>XXL</option>
+                </select>
+                <p class="quantity">Enter Quantity :</p>
+                <input type="number" value="1" min="1">
+                <button class="addToCart">Add To Cart</button>
+                <p class="detailText">Product Details : </p>
+                <h4>Best Slim and Fit T-shirt / Shirt . Most rated and Demanded T-shirt / Shirt in the market . Shop Now
+                    and make your day . Your product will safe and delivered in time.</h4>
+            </div>
+        </div>
+    </section>
+    <section class="footer">
+        <div class="footerSide one">
+            <div class="about">
+                <h3>About</h3>
+                <p>Contact US</p>
+                <p>About US</p>
+                <p>Careers</p>
+                <p>Platform Informations</p>
+            </div>
+            <div class="groupCompnies">
+                <h3>Group Companies</h3>
+                <p>Flipkart</p>
+                <p>Myntra</p>
+                <p>Shopsy</p>
+            </div>
+            <div class="help">
+                <h3>Help</h3>
+                <p>Payment Shipping</p>
+                <p>7 Days Exchangable</p>
+                <p>Cancellation & Return</p>
+                <p>FAQ</p>
+            </div>
+            <div class="policy">
+                <h3>Consumer Policy</h3>
+                <p>Cancellation & Return</p>
+                <p>Terms Of Use</p>
+                <p>Security</p>
+                <p>Privacy</p>
+                <p>Sitemap</p>
+                <p>Customer Support</p>
+            </div>
+        </div>
+        <div class="footerSide Two">
+            <div class="mail">
+                <h3>Mail Us:</h3>
+                <p>nyamsharma1319@gmail.com</p>
+                <p>Ecommerce Site internet private limited</p>
+                <p>Janakpur,Nepal Embassy Tech village</p>
+                <p>Dhanusha, Near Jankimandir , Janakpur , Nepal </p>
+                <div class="social">
+                    <h3>Social :</h3>
+                    <ul>
+                        <li><i class="fa-brands fa-facebook"></i></li>
+                        <li><i class="fa-brands fa-instagram"></i></li>
+                        <li><i class="fa-brands fa-whatsapp"></i></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="address">
+                <h3>Maked by & Address</h3>
+                <p>Ecommerce pvt limited</p>
+                <p>Near Janki Mandir ,Janakpur</p>
+                <p></p>
+            </div>
+        </div>
+    </section>
+    <script>
+//         let productMainImg = document.querySelector(".main");
+//         let productSmallImg = document.querySelectorAll(".smImg");
+
+//         productSmallImg[0].addEventListener("click", () => {
+//             productMainImg.src = productSmallImg[0].src;
+//         })
+
+//         productSmallImg[1].addEventListener("click", () => {
+//             productMainImg.src = productSmallImg[1].src;
+//         })
+
+//         productSmallImg[2].addEventListener("click", () => {
+//             productMainImg.src = productSmallImg[2].src;
+//         })
+
+
+//        document.addEventListener("DOMContentLoaded", () => {
+//     const storeProduct = localStorage.getItem("selectedProduct");
+    
+//     if (storeProduct) {
+//         let clickedProduct = JSON.parse(storeProduct);
+        
+//         // Set the main image
+//         if (clickedProduct.mainImg) {
+//             productMainImg.src = clickedProduct.mainImg;
+//         }
+        
+//         // Set the title
+//         if (clickedProduct.title) {
+//             productTitle.textContent = clickedProduct.title;
+//         }
+        
+//         // Set the small images
+//         if (clickedProduct.smallImg && clickedProduct.smallImg.length > 0) {
+//             clickedProduct.smallImg.forEach((imgUrl, index) => {
+//                 if (imgUrl && productSmallImg[index]) {
+//                     productSmallImg[index].src = imgUrl;
+//                 }
+//             });
+//         }
+//     }
+// });
+let productMainImg = document.querySelector(".main");
+let productSmallImg = document.querySelectorAll(".smImg");
+let productTitle = document.querySelector(".title"); // Add this line
+
+// Small image click handlers
+productSmallImg[0].addEventListener("click", () => {
+    productMainImg.src = productSmallImg[0].src;
+});
+
+productSmallImg[1].addEventListener("click", () => {
+    productMainImg.src = productSmallImg[1].src;
+});
+
+productSmallImg[2].addEventListener("click", () => {
+    productMainImg.src = productSmallImg[2].src;
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+    const storeProduct = localStorage.getItem("selectedProduct");
+    
+    if (storeProduct) {
+        let clickedProduct = JSON.parse(storeProduct);
+        
+        // Set the main image
+        if (clickedProduct.mainImg) {
+            productMainImg.src = clickedProduct.mainImg;
+        }
+        
+        // Set the title
+        if (clickedProduct.title) {
+            productTitle.textContent = clickedProduct.title;
+        }
+        
+        // Set the small images
+        if (clickedProduct.smallImg && clickedProduct.smallImg.length > 0) {
+            clickedProduct.smallImg.forEach((imgUrl, index) => {
+                if (imgUrl && productSmallImg[index]) {
+                    productSmallImg[index].src = imgUrl;
+                }
+            });
+        }
+    }
+});
+    </script>
+    <script src="script2.js"></script>
+</body>
+
+</html>

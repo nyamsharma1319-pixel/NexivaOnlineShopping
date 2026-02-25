@@ -1,0 +1,239 @@
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+    <nav>
+        <div class="logo">
+            <p class="logoLocation"><img src="./Nexiva Logo.png" id="logoImg" alt=""></p>
+        </div>
+        <div class="navlist">
+            <ul>
+                <li><a href="#">Shop</a></li>
+                <li><a href="#">Blog</a></li>
+                <li id="features"><a href="#" id="textFeatures">Features</a></li>
+                <li><a href="#">About</a></li>
+                <li id="cart"><a href="#" id="textCart">
+                        <p class="count">0</p class="price"><i class="fa-solid fa-cart-arrow-down"></i>
+                    </a></li>
+            </ul>
+        </div>
+    </nav>
+    <div class="tshirtContainer">
+        <div class="tshirtcards">
+            <h2>Tshirts / vests</h2>
+            <div class="tshirtCard">
+
+            </div>
+        </div>
+    </div>
+    <section class="footer">
+        <div class="footerSide one">
+            <div class="about">
+                <h3 class="NameOfProduct">About</h3 class="NameOfProduct">
+                <p class="slogan">Contact US</p>
+                <p>About US</p>
+                <p class="slogan">Careers</p>
+                <p>Platform Informations</p>
+            </div>
+            <div class="groupCompnies">
+                <h3 class="NameOfProduct">Group Companies</h3 class="NameOfProduct">
+                <p>Flipkart</p>
+                <p>Myntra</p>
+                <p class="size">Shopsy</p>
+            </div>
+            <div class="help">
+                <h3 class="NameOfProduct">Help</h3 class="NameOfProduct">
+                <p>Payment Shipping</p>
+                <p>7 Days Exchangable</p>
+                <p class="slogan">Cancellation & Return</p>
+                <p>FAQ</p>
+            </div>
+            <div class="policy">
+                <h3 class="NameOfProduct">Consumer Policy</h3 class="NameOfProduct">
+                <p class="slogan">Cancellation & Return</p>
+                <p>Terms Of Use</p>
+                <p class="size">Security</p>
+                <p>Privacy</p>
+                <p class="size">Sitemap</p>
+                <p class="slogan">Customer Support</p>
+            </div>
+        </div>
+        <div class="footerSide Two">
+            <div class="mail">
+                <h3 class="NameOfProduct">Mail Us:</h3 class="NameOfProduct">
+                <p>nyamsharma1319@gmail.com</p>
+                <p>Ecommerce Site internet private limited</p>
+                <p>Janakpur,Nepal Embassy Tech village</p>
+                <p>Dhanusha, Near Jankimandir , Janakpur , Nepal </p>
+                <div class="social">
+                    <h3 class="NameOfProduct">Social :</h3 class="NameOfProduct">
+                    <ul>
+                        <li class="price"><i class="fa-brands fa-facebook"></i></li>
+                        <li class="price"><i class="fa-brands fa-instagram"></i></li>
+                        <li class="price"><i class="fa-brands fa-whatsapp"></i></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="address">
+                <h3 class="NameOfProduct">Maked by & Address</h3 class="NameOfProduct">
+                <p>Ecommerce pvt limited</p>
+                <p>Near Janki Mandir ,Janakpur</p>
+                <p></p>
+            </div>
+        </div>
+    </section>
+        
+
+    <script>
+
+
+
+        document.addEventListener("DOMContentLoaded", () => {
+
+
+            const storedProduct = localStorage.getItem("SaveCardDetails");
+            if (storedProduct) {
+                const savedItem = JSON.parse(storedProduct);
+
+                let cardContainer = document.querySelector(".tshirtCard");
+
+
+
+                for (let i = 0; i < savedItem.length; i++) {
+                    let card = document.createElement("div");
+                    card.classList.add("card");
+
+                    let img = document.createElement("img");
+                    img.classList.add("shirtCardImg");
+                    img.src = savedItem[i].cardImg;
+
+                    let cardDetails = document.createElement("div");
+                    cardDetails.classList.add("cardDetails");
+
+
+                    let Name = document.createElement("h3");
+                    Name.classList.add("NameOfProduct");
+                    Name.textContent = savedItem[i].h3
+
+                    let priceOfProduct = document.createElement("p");
+                    priceOfProduct.classList.add("price");
+                    priceOfProduct.textContent = savedItem[i].price;
+
+
+
+                    let sloganOfProduct = document.createElement("p");
+                    sloganOfProduct.classList.add("slogan");
+                    sloganOfProduct.textContent = savedItem[i].slogan;
+
+
+                    let sizeOfProduct = document.createElement("p");
+                    sizeOfProduct.classList.add("size");
+                    sizeOfProduct.textContent = savedItem[i].size;
+
+                    cardContainer.appendChild(card);
+                    card.appendChild(img);
+                    card.appendChild(cardDetails);
+                    cardDetails.appendChild(priceOfProduct);
+                    cardDetails.appendChild(Name);
+                    cardDetails.appendChild(sloganOfProduct);
+                    cardDetails.appendChild(sizeOfProduct);
+
+                }
+
+
+                let ContainerImg = document.querySelectorAll(".shirtCardImg");
+                let CardName = document.querySelectorAll(".NameOfProduct");
+                let price = document.querySelectorAll(".price");
+                let slogan = document.querySelectorAll(".slogan");
+                let size = document.querySelectorAll(".size");
+
+
+                if (ContainerImg.length == 0) {
+                    console.log("no image Element found");
+
+                }
+
+                savedItem.forEach((element, index) => {
+                    if (index < ContainerImg.length) {
+                        if (ContainerImg[index]) {
+                            ContainerImg[index].src = element.cardImg;
+                        }
+                    }
+
+                    if (index < CardName.length) {
+                        if (CardName[index]) {
+                            CardName[index].textContent = element.h3;
+                        }
+                    }
+                    if (index < price.length) {
+                        if (price[index]) {
+                            price[index].textContent = element.price;
+                        }
+                    }
+                    if (index < slogan.length) {
+                        if (slogan[index]) {
+                            slogan[index].textContent = element.slogan;
+                        }
+                    }
+                    if (index < size.length) {
+                        if (size[index]) {
+                            size[index].textContent = element.size;
+                        }
+                    }
+                });
+
+
+
+
+
+            }
+            // let cards = document.querySelectorAll(".card");
+            // console.log(cards);
+            // cards.forEach((element,index)=>{
+            //     element.addEventListener("click",()=>{
+            //         let JSONproduct = JSON.stringify(cardData[index]);
+            //         localStorage.setItem("selectedProduct",JSONproduct);
+            //         window.location.assign("productDetails0.html");
+            //     })
+            // })
+            let cards = document.querySelectorAll(".card");
+console.log(cards);
+cards.forEach((element, index) => {
+    element.addEventListener("click", () => {
+        // Get the stored product data
+        const storedProduct = localStorage.getItem("SaveCardDetails");
+        if (storedProduct) {
+            const savedItem = JSON.parse(storedProduct);
+            // Get the specific product at this index
+            let selectedProduct = savedItem[index];
+            
+            // Convert it to match the structure expected by productDetails page
+            let productForDetails = {
+                id: selectedProduct.id || index,
+                title: selectedProduct.h3 || "Product",  // Map h3 to title
+                mainImg: selectedProduct.cardImg || "",  // Map cardImg to mainImg
+                smallImg: [  // You need to provide small images - maybe use the same image or add placeholder
+                    selectedProduct.cardImg || "",
+                    selectedProduct.cardImg || "",
+                    selectedProduct.cardImg || ""
+                ]
+            };
+            
+            let JSONproduct = JSON.stringify(productForDetails);
+            localStorage.setItem("selectedProduct", JSONproduct);
+            window.location.assign("productDetails0.html");
+        }
+    });
+});
+        })
+
+
+    </script>
+    <script src="script2.js"></script>
+    <script src="script3.js"></script>
+</body>
+
+</html>
